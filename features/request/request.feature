@@ -143,6 +143,22 @@ Feature: Formatting requests for sending to the ID Broker API
         }
         """
 
+  Scenario: Updating a user and sending the removed hide property
+    Given I am using a baseUri of "https://api.example.com/"
+    And I have indicated not to validate the id broker ip
+    And I provide an "employee_id" of "12345"
+    And I provide a "display_name" of "Johnny"
+    And I provide a "hide" of "yes"
+    When I call updateUser
+    Then the method should be "PUT"
+    And the url should be "https://api.example.com/user/12345"
+    And the body should equal the following:
+        """
+        {
+          "display_name": "Johnny"
+        }
+        """
+
   Scenario: Updating a users last_login_utc
     Given I am using a baseUri of "https://api.example.com/"
     And I have indicated not to validate the id broker ip
