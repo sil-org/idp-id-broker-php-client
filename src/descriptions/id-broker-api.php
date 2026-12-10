@@ -160,6 +160,11 @@
                     'type' => 'string',
                     'location' => 'query',
                 ],
+                'token_hash' => [
+                    'required' => false,
+                    'type' => 'string',
+                    'location' => 'query',
+                ],
             ]
         ],
         'mfaCreateInternal' => [
@@ -392,6 +397,11 @@
                     'type' => 'string',
                     'location' => 'json',
                 ],
+                'temporary' => [
+                    'required' => false,
+                    'type' => 'boolean',
+                    'location' => 'json',
+                ],
             ],
         ],
         'assessPasswordInternal' => [
@@ -475,6 +485,21 @@
                     'location' => 'json',
                 ],
                 'personal_email' => [
+                    'required' => false,
+                    'type' => 'string',
+                    'location' => 'json',
+                ],
+                'token_hash' => [
+                    'required' => false,
+                    'type' => 'string',
+                    'location' => 'json',
+                ],
+                'token_expiry_utc' => [
+                    'required' => false,
+                    'type' => 'string',
+                    'location' => 'json',
+                ],
+                'token_type' => [
                     'required' => false,
                     'type' => 'string',
                     'location' => 'json',
@@ -610,6 +635,11 @@
                     'type' => 'string',
                     'location' => 'json',
                 ],
+                'to_name' => [
+                    'required' => false,
+                    'type' => 'string',
+                    'location' => 'json',
+                ],
                 'cc_address' => [
                     'required' => false,
                     'type' => 'string',
@@ -644,6 +674,36 @@
                     'required' => false,
                     'type' => 'string',
                     'location' => 'json',
+                ],
+            ],
+        ],
+        'createResetInternal' => [
+            'httpMethod' => 'POST',
+            'uri' => '/reset',
+            'responseModel' => 'Result',
+            'parameters' => [
+                'username' => [
+                    'required' => true,
+                    'type' => 'string',
+                    'location' => 'json',
+                ],
+                'include_manager' => [
+                    'required' => false,
+                    'type' => 'string',
+                    'enum' => ['yes', 'no'],
+                    'location' => 'json',
+                ],
+            ],
+        ],
+        'verifyResetInternal' => [
+            'httpMethod' => 'PUT',
+            'uri' => '/reset/{uuid}/verify',
+            'responseModel' => 'Result',
+            'parameters' => [
+                'uuid' => [
+                    'required' => true,
+                    'type' => 'string',
+                    'location' => 'uri',
                 ],
             ],
         ],

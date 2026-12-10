@@ -206,6 +206,7 @@ class IdBrokerClient extends BaseClient
      *     user.
      * @return array An array of information about the new user.
      * @throws ServiceException
+     * @throws ValidationException
      */
     public function createUser(array $config = []): array
     {
@@ -285,7 +286,11 @@ class IdBrokerClient extends BaseClient
 
         if ($statusCode === 200) {
             return $this->getResultAsArrayWithoutStatusCode($result);
-        } elseif ($statusCode === 204) {
+        } elseif ($statusCode === 404 || $statusCode === 204) {
+            /*
+             * ID Broker returns 404 for a nonexistent user. Accept 204 for
+             * compatibility with earlier ID Broker versions.
+             */
             return null;
         }
 
@@ -301,6 +306,7 @@ class IdBrokerClient extends BaseClient
      *     example ['username' => 'billy']
      * @return array An array with a sub-array about each user.
      * @throws ServiceException
+     * @throws ValidationException
      */
     public function listUsers(array $fields = null, ?array $search = []): array
     {
@@ -328,6 +334,7 @@ class IdBrokerClient extends BaseClient
      * @param string|null $recovery_email
      * @return array|null
      * @throws ServiceException
+     * @throws ValidationException
      */
     public function mfaCreate(string $employee_id, string $type, string $label = null, string $rpOrigin = '', string $recovery_email = ''): ?array
     {
@@ -476,6 +483,7 @@ class IdBrokerClient extends BaseClient
      * @return bool|array
      * @throws MfaRateLimitException
      * @throws ServiceException
+     * @throws ValidationException
      */
     public function mfaVerify(
         string $id,
@@ -665,16 +673,23 @@ class IdBrokerClient extends BaseClient
      * @param string $employeeId The Employee ID of the user whose password we
      *     are trying to set.
      * @param string $password The desired (new) password, in plaintext.
+     * @param bool $temporary Whether the password should expire at the end of
+     *     the next day (UTC), with no grace period. ID Brokers without
+     *     support for this (before sil-org/idp-id-broker#523) ignore it.
      *
      * @return array An array of password metadata
      * @throws ServiceException
      */
-    public function setPassword(string $employeeId, string $password): array
+    public function setPassword(string $employeeId, string $password, bool $temporary = false): array
     {
-        $result = $this->setPasswordInternal([
+        $params = [
             'employee_id' => $employeeId,
             'password' => $password,
-        ]);
+        ];
+        if ($temporary) {
+            $params['temporary'] = true;
+        }
+        $result = $this->setPasswordInternal($params);
         $statusCode = (int)$result['statusCode'];
 
         if ($statusCode === 200) {
@@ -733,6 +748,7 @@ class IdBrokerClient extends BaseClient
      *     Must include at least an 'employee_id' entry.
      * @return array An array of information about the updated user.
      * @throws ServiceException
+     * @throws ValidationException
      */
     public function updateUser(array $config = []): array
     {
@@ -773,6 +789,7 @@ class IdBrokerClient extends BaseClient
      *     email.
      * @return array An array of information about the email.
      * @throws EmailServiceClientException
+     * @throws ValidationException
      */
     public function email(array $config = [])
     {
@@ -790,6 +807,48 @@ class IdBrokerClient extends BaseClient
             ),
             1503511660
         );
+    }
+
+    /**
+     * Initiate a password reset for the given user.
+     *
+     * @param string $username The username (or email address) of the user.
+     * @throws ServiceException
+     * @throws ValidationException
+     */
+    public function createReset(string $username, string $include_manager = 'no'): void
+    {
+        $result = $this->createResetInternal([
+            'include_manager' => $include_manager,
+            'username' => $username,
+        ]);
+        $statusCode = (int)$result['statusCode'];
+
+        if ($statusCode === 204 || $statusCode === 200) {
+            return;
+        }
+
+        $this->reportUnexpectedResponse($result, 1778480653);
+    }
+
+    /**
+     * Verify a password reset.
+     *
+     * @param string $uuid The UUID of the password reset.
+     * @throws ServiceException
+     */
+    public function verifyReset(string $uuid): array
+    {
+        $result = $this->verifyResetInternal([
+            'uuid' => $uuid,
+        ]);
+        $statusCode = (int)$result['statusCode'];
+
+        if ($statusCode === 204 || $statusCode === 200) {
+            return $this->getResultAsArrayWithoutStatusCode($result);
+        }
+
+        $this->reportUnexpectedResponse($result, 1778480653);
     }
 
     /**
