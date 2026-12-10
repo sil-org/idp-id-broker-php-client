@@ -292,14 +292,9 @@ Feature: Formatting requests for sending to the ID Broker API
     And I provide a "uid" of "13579"
     When I call deleteMethod
     Then the method should be "DELETE"
-    And the url should be 'https://api.example.com/method/13579'
+    And the url should be 'https://api.example.com/user/123/method/13579'
     And an authorization header should be present
-    And the body should equal the following:
-        """
-        {
-          "employee_id": "123"
-        }
-        """
+    And the body should be ""
 
   Scenario: Getting a recovery method
     Given I am using a baseUri of "https://api.example.com/"
@@ -308,14 +303,9 @@ Feature: Formatting requests for sending to the ID Broker API
     And I provide a "uid" of "13579"
     When I call getMethod
     Then the method should be "GET"
-    And the url should be 'https://api.example.com/method/13579'
+    And the url should be 'https://api.example.com/user/123/method/13579'
     And an authorization header should be present
-    And the body should equal the following:
-        """
-        {
-          "employee_id": "123"
-        }
-        """
+    And the body should be ""
 
   Scenario: Listing recovery methods
     Given I am using a baseUri of "https://api.example.com/"
@@ -351,14 +341,9 @@ Feature: Formatting requests for sending to the ID Broker API
     And I provide a "uid" of "13579"
     When I call resendMethod
     Then the method should be "PUT"
-    And the url should be 'https://api.example.com/method/13579/resend'
+    And the url should be 'https://api.example.com/user/123/method/13579/resend'
     And an authorization header should be present
-    And the body should equal the following:
-        """
-        {
-          "employee_id": "123"
-        }
-        """
+    And the body should be ""
 
   Scenario: Creating an mfa option
     Given I am using a baseUri of "https://api.example.com/"
@@ -410,14 +395,9 @@ Feature: Formatting requests for sending to the ID Broker API
     And I provide an "id" of "789"
     When I call mfaDelete
     Then the method should be "DELETE"
-    And the url should be 'https://api.example.com/mfa/789'
+    And the url should be 'https://api.example.com/user/123/mfa/789'
     And an authorization header should be present
-    And the body should equal the following:
-        """
-        {
-          "employee_id": "123"
-        }
-        """
+    And the body should be ""
 
   Scenario: Deleting an mfa webauthn option
     Given I am using a baseUri of "https://api.example.com/"
@@ -427,14 +407,9 @@ Feature: Formatting requests for sending to the ID Broker API
     And I provide an "webauthn_id" of "789"
     When I call mfaDeleteWebauthn
     Then the method should be "DELETE"
-    And the url should be 'https://api.example.com/mfa/456/webauthn/789'
+    And the url should be 'https://api.example.com/user/123/mfa/456/webauthn/789'
     And an authorization header should be present
-    And the body should equal the following:
-        """
-        {
-          "employee_id": "123"
-        }
-        """
+    And the body should be ""
 
   Scenario: Listing mfa options
     Given I am using a baseUri of "https://api.example.com/"
@@ -454,12 +429,11 @@ Feature: Formatting requests for sending to the ID Broker API
     And I provide an "label" of "Authy1"
     When I call mfaUpdate
     Then the method should be "PUT"
-    And the url should be 'https://api.example.com/mfa/789'
+    And the url should be 'https://api.example.com/user/123/mfa/789'
     And an authorization header should be present
     And the body should equal the following:
         """
         {
-          "employee_id": "123",
           "label": "Authy1"
         }
         """
@@ -473,12 +447,11 @@ Feature: Formatting requests for sending to the ID Broker API
     And I provide an "webauthn_id" of "789"
     When I call mfaUpdateWebauthn
     Then the method should be "PUT"
-    And the url should be 'https://api.example.com/mfa/456/webauthn/789'
+    And the url should be 'https://api.example.com/user/123/mfa/456/webauthn/789'
     And an authorization header should be present
     And the body should equal the following:
         """
         {
-          "employee_id": "123",
           "label": "Purple security key"
         }
         """
@@ -492,12 +465,11 @@ Feature: Formatting requests for sending to the ID Broker API
     And I provide a "value" of "01234987"
     When I call mfaVerify
     Then the method should be "POST"
-    And the url should be 'https://api.example.com/mfa/789/verify?rpOrigin=https%3A%2F%2Flogin.example.com'
+    And the url should be 'https://api.example.com/user/123/mfa/789/verify?rpOrigin=https%3A%2F%2Flogin.example.com'
     And an authorization header should be present
     And the body should equal the following:
         """
         {
-          "employee_id": "123",
           "value": "01234987"
         }
         """
@@ -513,12 +485,11 @@ Feature: Formatting requests for sending to the ID Broker API
     And I provide a "label" of "Yubikey"
     When I call mfaVerifyRegistration
     Then the method should be "POST"
-    And the url should be 'https://api.example.com/mfa/789/verify/registration?rpOrigin=https%3A%2F%2Flogin.example.com'
+    And the url should be 'https://api.example.com/user/123/mfa/789/verify/registration?rpOrigin=https%3A%2F%2Flogin.example.com'
     And an authorization header should be present
     And the body should equal the following:
         """
         {
-          "employee_id": "123",
           "value": "01234987",
           "label": "Yubikey"
         }
