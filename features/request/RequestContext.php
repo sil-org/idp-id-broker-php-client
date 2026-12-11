@@ -422,6 +422,14 @@ class RequestContext implements Context
     }
 
     /**
+     * @When I call searchUsers to search for :searchText
+     */
+    public function iCallSearchusersToSearchFor($searchText): void
+    {
+        $this->getIdBrokerClient()->searchUsers($searchText);
+    }
+
+    /**
      * @When I call searchUsersMasked to search for :searchText
      */
     public function iCallSearchusersmaskedToSearchFor($searchText): void

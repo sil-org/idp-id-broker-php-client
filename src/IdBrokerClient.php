@@ -646,8 +646,30 @@ class IdBrokerClient extends BaseClient
     }
 
     /**
+     * Search for users.
+     *
+     * @param string $searchText The text to search for (across multiple fields).
+     * @return array An array with a sub-array about each user.
+     * @throws ServiceException
+     */
+    public function searchUsers(string $searchText): array
+    {
+        $result = $this->searchUsersInternal([
+            'search' => $searchText,
+        ]);
+        $statusCode = (int)$result['statusCode'];
+
+        if ($statusCode === 200) {
+            return $this->getResultAsArrayWithoutStatusCode($result);
+        }
+
+        $this->reportUnexpectedResponse($result, 1796976219);
+    }
+
+    /**
      * Search for users and mask personal information in results.
      *
+     * @deprecated Use searchUsers() instead.
      * @param string $searchText The text to search for (across multiple fields).
      * @return array An array with a sub-array about each user.
      * @throws ServiceException
