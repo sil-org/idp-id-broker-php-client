@@ -212,6 +212,30 @@ Feature: Handling responses from the ID Broker API
     When I call setPassword with the necessary data
     Then an exception should NOT have been thrown
 
+  Scenario: Handling a successful updateUserLastLogin call (earlier ID Broker versions)
+    Given a call to "updateUserLastLogin" will return a 200 with the following data:
+      """
+      {
+        "employee_id": "12345",
+        "last_login_utc": "2026-12-11T12:34:56Z"
+      }
+      """
+    When I call updateUserLastLogin with the necessary data
+    Then an exception should NOT have been thrown
+    And the result should be an array
+    And the result should not be an empty array
+
+  Scenario: Handling a successful updateUserLastLogin call with no body
+    Given a call to "updateUserLastLogin" will return a 204 response
+    When I call updateUserLastLogin with the necessary data
+    Then an exception should NOT have been thrown
+    And the result should be an empty array
+
+  Scenario: Handling a failed updateUserLastLogin call
+    Given a call to "updateUserLastLogin" will return a 500 response
+    When I call updateUserLastLogin with the necessary data
+    Then an exception with status code 500 SHOULD have been thrown
+
   Scenario: Handling a successful assessPassword call
     Given a call to "assessPassword" will return a 204 response
     When I call assessPassword with the necessary data
