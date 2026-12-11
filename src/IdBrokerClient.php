@@ -669,7 +669,8 @@ class IdBrokerClient extends BaseClient
     /**
      * Search for users and mask personal information in results.
      *
-     * @deprecated Use searchUsers() instead.
+     * @deprecated Use searchUsers() instead. ID Broker versions since 8.9.5
+     *     do not mask any data, so the mask parameter has no effect.
      * @param string $searchText The text to search for (across multiple fields).
      * @return array An array with a sub-array about each user.
      * @throws ServiceException
