@@ -202,7 +202,7 @@
         ],
         'mfaDeleteInternal' => [
             'httpMethod' => 'DELETE',
-            'uri' => '/mfa/{id}',
+            'uri' => '/user/{employee_id}/mfa/{id}',
             'responseModel' => 'Result',
             'parameters' => [
                 'id' => [
@@ -213,13 +213,13 @@
                 'employee_id' => [
                     'required' => true,
                     'type' => 'string',
-                    'location' => 'json'
+                    'location' => 'uri'
                 ],
             ],
         ],
         'mfaDeleteWebauthnInternal' => [
             'httpMethod' => 'DELETE',
-            'uri' => '/mfa/{id}/webauthn/{webauthn_id}',
+            'uri' => '/user/{employee_id}/mfa/{id}/webauthn/{webauthn_id}',
             'responseModel' => 'Result',
             'parameters' => [
                 'id' => [
@@ -235,7 +235,7 @@
                 'employee_id' => [
                     'required' => true,
                     'type' => 'string',
-                    'location' => 'json'
+                    'location' => 'uri'
                 ],
             ],
         ],
@@ -258,7 +258,7 @@
         ],
         'mfaUpdateInternal' => [
             'httpMethod' => 'PUT',
-            'uri' => '/mfa/{id}',
+            'uri' => '/user/{employee_id}/mfa/{id}',
             'responseModel' => 'Result',
             'parameters' => [
                 'id' => [
@@ -269,7 +269,7 @@
                 'employee_id' => [
                     'required' => true,
                     'type' => 'string',
-                    'location' => 'json'
+                    'location' => 'uri'
                 ],
                 'label' => [
                     'required' => true,
@@ -280,7 +280,7 @@
         ],
         'mfaUpdateWebauthnInternal' => [
             'httpMethod' => 'PUT',
-            'uri' => '/mfa/{id}/webauthn/{webauthn_id}',
+            'uri' => '/user/{employee_id}/mfa/{id}/webauthn/{webauthn_id}',
             'responseModel' => 'Result',
             'parameters' => [
                 'id' => [
@@ -296,7 +296,7 @@
                 'employee_id' => [
                     'required' => true,
                     'type' => 'string',
-                    'location' => 'json'
+                    'location' => 'uri'
                 ],
                 'label' => [
                     'required' => true,
@@ -307,7 +307,7 @@
         ],
         'mfaVerifyInternal' => [
             'httpMethod' => 'POST',
-            'uri' => '/mfa/{id}/verify',
+            'uri' => '/user/{employee_id}/mfa/{id}/verify',
             'responseModel' => 'Result',
             'parameters' => [
                 'id' => [
@@ -318,7 +318,7 @@
                 'employee_id' => [
                     'required' => true,
                     'type' => 'string',
-                    'location' => 'json'
+                    'location' => 'uri'
                 ],
                 'value' => [
                     'required' => true,
@@ -334,7 +334,7 @@
         ],
         'mfaVerifyRegistrationInternal' => [
             'httpMethod' => 'POST',
-            'uri' => '/mfa/{id}/verify/registration',
+            'uri' => '/user/{employee_id}/mfa/{id}/verify/registration',
             'responseModel' => 'Result',
             'parameters' => [
                 'id' => [
@@ -345,7 +345,7 @@
                 'employee_id' => [
                     'required' => true,
                     'type' => 'string',
-                    'location' => 'json'
+                    'location' => 'uri'
                 ],
                 'value' => [
                     'required' => true,
@@ -542,7 +542,7 @@
         ],
         'deleteMethodInternal' => [
             'httpMethod' => 'DELETE',
-            'uri' => '/method/{uid}',
+            'uri' => '/user/{employee_id}/method/{uid}',
             'responseModel' => 'Result',
             'parameters' => [
                 'uid' => [
@@ -553,7 +553,7 @@
                 'employee_id' => [
                     'required' => true,
                     'type' => 'string',
-                    'location' => 'json'
+                    'location' => 'uri'
                 ],
             ],
         ],
@@ -571,7 +571,7 @@
         ],
         'getMethodInternal' => [
             'httpMethod' => 'GET',
-            'uri' => '/method/{uid}',
+            'uri' => '/user/{employee_id}/method/{uid}',
             'responseModel' => 'Result',
             'parameters' => [
                 'uid' => [
@@ -582,7 +582,7 @@
                 'employee_id' => [
                     'required' => true,
                     'type' => 'string',
-                    'location' => 'json'
+                    'location' => 'uri'
                 ],
             ],
         ],
@@ -610,7 +610,7 @@
         ],
         'resendMethodInternal' => [
             'httpMethod' => 'PUT',
-            'uri' => '/method/{uid}/resend',
+            'uri' => '/user/{employee_id}/method/{uid}/resend',
             'responseModel' => 'Result',
             'parameters' => [
                 'uid' => [
@@ -621,7 +621,7 @@
                 'employee_id' => [
                     'required' => true,
                     'type' => 'string',
-                    'location' => 'json'
+                    'location' => 'uri'
                 ],
             ],
         ],
