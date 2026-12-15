@@ -19,7 +19,7 @@ class IdBrokerClient extends BaseClient
      *
      * @var string
      */
-    public const VERSION_MAJOR = '4';
+    public const VERSION_MAJOR = '5';
 
     /**
      * The key for the constructor's config parameter that refers
