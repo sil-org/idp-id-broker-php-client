@@ -250,6 +250,20 @@ class ResponseContext implements Context
     }
 
     /**
+     * @When I call searchUsers with the necessary data
+     */
+    public function iCallSearchusersWithTheNecessaryData(): void
+    {
+        try {
+            $this->result = $this->getIdBrokerClient()->searchUsers(
+                'john'
+            );
+        } catch (Exception $e) {
+            $this->exceptionThrown = $e;
+        }
+    }
+
+    /**
      * @When I call searchUsersMasked with the necessary data
      */
     public function iCallSearchusersmaskedWithTheNecessaryData(): void
