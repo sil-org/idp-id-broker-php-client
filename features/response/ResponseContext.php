@@ -294,6 +294,34 @@ class ResponseContext implements Context
     }
 
     /**
+     * @When I call updateUserLastLogin with the necessary data
+     */
+    public function iCallUpdateUserLastLoginWithTheNecessaryData()
+    {
+        try {
+            $this->result = $this->getIdBrokerClient()->updateUserLastLogin('12345');
+        } catch (Exception $e) {
+            $this->exceptionThrown = $e;
+        }
+    }
+
+    /**
+     * @Then the result should be an empty array
+     */
+    public function theResultShouldBeAnEmptyArray()
+    {
+        Assert::same($this->result, []);
+    }
+
+    /**
+     * @Then the result should not be an empty array
+     */
+    public function theResultShouldNotBeAnEmptyArray()
+    {
+        Assert::notEmpty($this->result);
+    }
+
+    /**
      * @Then an exception should NOT have been thrown
      */
     public function anExceptionShouldNotHaveBeenThrown()

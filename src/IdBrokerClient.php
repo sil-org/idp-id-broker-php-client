@@ -765,7 +765,8 @@ class IdBrokerClient extends BaseClient
     /**
      * Update the User last_login_utc by calling the internal method
      * @param string $employeeId
-     * @return array An array of information about the updated user only including last_login_utc and employee_id
+     * @return array An array of information about the updated user only including last_login_utc and employee_id,
+     *     or an empty array if ID Broker returned no body (204, ID Broker 9+)
      * @throws ServiceException
      */
     public function updateUserLastLogin(string $employeeId): array
@@ -774,6 +775,13 @@ class IdBrokerClient extends BaseClient
             'employee_id' => $employeeId,
         ]);
         $statusCode = (int)$result['statusCode'];
+
+        /*
+         * ID Broker 9+ returns 204 with no body
+         */
+        if ($statusCode === 204) {
+            return [];
+        }
 
         if ($statusCode === 200) {
             return $this->getResultAsArrayWithoutStatusCode($result);
